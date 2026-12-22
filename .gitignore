@@ -1,0 +1,27 @@
+# --- temporales ---
+*.tmp
+*.log
+*.pid
+*.swp
+*~
+
+# --- salidas de captura ---
+*.mp4
+*.mkv
+*.wav
+*.png
+Videos/
+
+# --- configuracion local (TUS IPs, TUS seriales: no se publica) ---
+captura-movil.local.conf
+
+# --- scripts historicos de un solo equipo ---
+legacy/
+
+# --- sistema ---
+.DS_Store
+Thumbs.db
+
+# --- editores ---
+.vscode/
+.idea/

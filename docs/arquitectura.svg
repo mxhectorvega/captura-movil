@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#7aa2f7"/>
+    </marker>
+    <marker id="ag" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#9ece6a"/>
+    </marker>
+    <style>
+      .box   { fill:#1f2335; stroke:#3b4261; stroke-width:1.5; rx:8 }
+      .dev   { fill:#24283b; stroke:#565f89; stroke-width:1.5; rx:8 }
+      .lbl   { fill:#c0caf5; font-size:13px }
+      .sm    { fill:#7f8bab; font-size:11px }
+      .ttl   { fill:#7aa2f7; font-size:15px; font-weight:bold }
+      .wire  { stroke:#7aa2f7; stroke-width:1.6; fill:none; marker-end:url(#a) }
+      .wireg { stroke:#9ece6a; stroke-width:1.6; fill:none; marker-end:url(#ag) }
+      .wtext { fill:#9aa5ce; font-size:11px }
+    </style>
+  </defs>
+
+  <rect width="1000" height="620" fill="#1a1b26"/>
+  <text x="24" y="34" class="ttl">captura-movil — arquitectura (Android scrcpy + iPhone AirPlay → OBS/ffmpeg)</text>
+
+  <!-- Dispositivos -->
+  <rect x="30" y="70"  width="170" height="70" class="dev"/>
+  <text x="46" y="98"  class="lbl">Galaxy A55</text>
+  <text x="46" y="118" class="sm">camara frontal</text>
+
+  <rect x="30" y="170" width="170" height="70" class="dev"/>
+  <text x="46" y="198" class="lbl">Galaxy Tab A9+</text>
+  <text x="46" y="218" class="sm">pantalla + audio</text>
+
+  <rect x="30" y="280" width="170" height="70" class="dev"/>
+  <text x="46" y="308" class="lbl">iPhone 13 mini</text>
+  <text x="46" y="328" class="sm">AirPlay (WiFi)</text>
+
+  <!-- Transporte -->
+  <rect x="270" y="70"  width="180" height="70" class="box"/>
+  <text x="286" y="98"  class="lbl">adb (WiFi :5555)</text>
+  <text x="286" y="118" class="sm">respaldo USB</text>
+
+  <rect x="270" y="280" width="180" height="70" class="box"/>
+  <text x="286" y="308" class="lbl">UxPlay</text>
+  <text x="286" y="328" class="sm">receptor AirPlay :7000</text>
+
+  <!-- Captura -->
+  <rect x="270" y="170" width="180" height="70" class="box"/>
+  <text x="286" y="198" class="lbl">scrcpy</text>
+  <text x="286" y="218" class="sm">pantalla / camara</text>
+
+  <!-- v4l2 -->
+  <rect x="520" y="120" width="200" height="90" class="box"/>
+  <text x="536" y="148" class="lbl">v4l2loopback</text>
+  <text x="536" y="168" class="sm">/dev/video11 camara</text>
+  <text x="536" y="186" class="sm">/dev/video12 pantalla</text>
+  <text x="536" y="202" class="sm">YU12 · exclusive_caps=1</text>
+
+  <!-- RTP -->
+  <rect x="520" y="280" width="200" height="90" class="box"/>
+  <text x="536" y="308" class="lbl">RTP local</text>
+  <text x="536" y="328" class="sm">:5000 video H.264</text>
+  <text x="536" y="346" class="sm">:5002 audio L16</text>
+
+  <!-- Sinks -->
+  <rect x="520" y="410" width="200" height="70" class="box"/>
+  <text x="536" y="438" class="lbl">PipeWire sinks</text>
+  <text x="536" y="458" class="sm">tabcap · iPhoneAirplay</text>
+
+  <!-- Salidas -->
+  <rect x="790" y="120" width="180" height="70" class="box"/>
+  <text x="806" y="148" class="lbl">OBS Studio</text>
+  <text x="806" y="168" class="sm">v4l2_input / gstreamer-source</text>
+
+  <rect x="790" y="300" width="180" height="70" class="box"/>
+  <text x="806" y="328" class="lbl">ffmpeg</text>
+  <text x="806" y="348" class="sm">grabacion directa</text>
+
+  <!-- Wires -->
+  <path class="wire" d="M200,105 H270"/>
+  <path class="wire" d="M200,205 H270"/>
+  <path class="wireg" d="M200,315 H270"/>
+  <path class="wire" d="M360,140 V170"/>
+  <path class="wire" d="M450,205 H520"/>
+  <path class="wire" d="M450,315 H520"/>
+  <path class="wire" d="M620,210 V280"/>
+  <path class="wire" d="M620,370 V410"/>
+  <path class="wire" d="M720,165 H790"/>
+  <path class="wire" d="M720,325 H790"/>
+  <path class="wireg" d="M720,445 C760,445 760,350 790,340"/>
+
+  <text x="212" y="98"  class="wtext">WiFi/USB</text>
+  <text x="462" y="198" class="wtext">v4l2sink</text>
+  <text x="462" y="308" class="wtext">-vrtp / -artp</text>
+  <text x="628" y="248" class="wtext">decode</text>
+  <text x="628" y="395" class="wtext">audio</text>
+
+  <text x="30" y="520" class="sm">Reglas del diseno:</text>
+  <text x="30" y="540" class="sm">1) OBS abre los /dev/videoN DESPUES de que scrcpy fija el formato.</text>
+  <text x="30" y="558" class="sm">2) Un solo dueno por puerto RTP (:5000 es de OBS).</text>
+  <text x="30" y="576" class="sm">3) v4l2loopback no renegocia resolucion; el iPhone va por gstreamer-source.</text>
+  <text x="30" y="594" class="sm">4) AirPlay no manda keyframe con pantalla estatica: hace falta movimiento.</text>
+</svg>

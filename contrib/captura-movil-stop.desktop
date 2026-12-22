@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Captura movil (detener)
+Comment=Detiene scrcpy y UxPlay (deja OBS abierto)
+Exec=/home/vega/proyectos/captura-movil/captura-movil.sh --stop
+Icon=media-playback-stop
+Terminal=false
+Categories=AudioVideo;Recorder;
+Keywords=detener;stop;captura;
+StartupNotify=false

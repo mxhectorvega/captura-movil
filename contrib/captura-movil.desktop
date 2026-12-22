@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Captura movil (menu)
+Comment=Orquestador de captura: Android (scrcpy) + iPhone (AirPlay) -> OBS o ffmpeg
+Exec=foot -e /home/vega/proyectos/captura-movil/captura-movil.sh
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Recorder;
+Keywords=captura;scrcpy;obs;ffmpeg;iphone;android;airplay;
+StartupNotify=false
